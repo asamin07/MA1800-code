@@ -5,4 +5,3 @@ https://asamin07.github.io/MA1800-code/
 
 https://asamin07.github.io/MA1800-code/week-09-project-draft
 
-https://asamin07.github.io/MA1800-code/https:/ZQED002_MA1800-WEB-ART-Project
