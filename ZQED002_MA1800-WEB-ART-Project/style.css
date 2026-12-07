@@ -1,0 +1,245 @@
+*{ box-sizing: border-box;}
+body{
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f2f2ee;
+    color: #1a1a1a;
+    transition: background 0,6s, color 0.6s;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #dddddd;
+
+}
+
+.logo{
+
+    font-weight: bold;
+    font-size: 22px;
+    
+}
+
+#meter{
+    font-size: 14px;
+    color: #777777;
+}
+
+#feed{
+     max-width: 420px;
+   margin: 20px auto;
+   padding: 0 12px;
+}
+
+.post{
+
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 18px;
+
+}
+.text{
+    margin: 0 0 10px;
+}
+
+.like-box{
+    position: absolute;
+    opacity: 0;
+}
+
+.like{
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid #cccccc;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.like-box:checked ~ 
+.like { 
+    background: #ff3dcb; 
+    border-color: #ff3dcb; 
+    color: #0a0a0a; }
+   
+   
+    .like-box:focus-visible ~ 
+    .like {
+        
+        outline: 2px solid #39ff6a; }
+
+    .glitch{
+
+        position: relative;
+        height: 200px;
+        margin: 10px 0;
+        overflow: hidden;
+        background: #000000;
+        border-radius: 8px;
+    }
+
+    .glitch img{
+
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .glitch .layer{
+        mix-blend-mode: screen;
+        opacity: 0;
+    }
+    .glitch .red {
+        filter: sepia(1) saturate(6) hue-rotate(-50deg);
+        
+    }
+
+    .glitch .cyan {
+        filter: sepia(1) saturate(6) hue-rotate(130deg);
+        
+    }
+
+    .glitch .red{
+
+        animation: slice-a 3s steps(1) infinite;
+    }
+
+     .glitch .cyan{
+
+        animation: slice-a 2.2s steps(1) infinite;
+    }
+
+    @keyframes slice-a {
+
+        0% { transform: translate(0);  clip-path: inset(0);}
+        20%{ transform: translate(-10px,0); clip-path: inset(10% 0 65% 0);}
+         40%{ transform: translate(8px,2px); clip-path: inset(55% 0 20% 0)}
+          60%{ transform: translate(-6px,-2px); clip-path: inset(75% 0 5% 0)}
+           80%{ transform: translate(12px,0); clip-path: inset(30% 0 45% 0)}
+
+    }
+
+    @keyframes slice-b{
+
+        0% { transform: translate(0);  clip-path: inset(0);}
+        25%{ transform: translate(9px,0); clip-path: inset(60% 0 15% 0);}
+         50%{ transform: translate(-12px,1px); clip-path: inset(20% 0 55% 0)}
+          75%{ transform: translate(5px,-2px); clip-path: inset(80% 0 3% 0)}
+           
+        
+ 
+       }
+
+
+       .post:hover .layer,
+       .like-box:checked~ .glitch .layer { opacity: 0.8; }
+
+.glitch .gif{
+
+    inset: auto;
+    top: 15%;
+    left: 15%;
+    width: 45%;
+    height: auto;
+    opacity: 0;
+    mix-blend-mode: screen;
+}
+
+ .like-box:checked~ .glitch .gif { opacity: 1; }
+
+  .like-box:checked~ .glitch { animation:shake 1.6s steps(1) infinite; }
+   .like-box:checked~ .glitch .img:first-child { filter: contrast(1.5) saturate(2); }
+
+   @keyframes shake{
+
+    0% { transform: translate(0);}
+        25%{ transform: translate(-3px,1px) skewX(-2deg);}
+         50%{ transform: translate(2px,-1px);}
+          75%{ transform: translate(-2px,0) skewX(2 deg)}
+
+
+   }
+
+   body:has(#like1:checked):has(#like2:checked){
+
+    background: #0a0a0a;
+    color: #39ff6a;
+    font-family:"Courier New",monospace;
+   }
+
+   body:has(#like1:checked):has(#like2:checked) #meter { color: #ff3dcb; }
+body:has(#like1:checked):has(#like2:checked) .like {
+  background: #0a0a0a;
+  color: #39ff6a;
+  border-color: #39ff6a;
+  border-radius: 0;
+}
+body:has(#like1:checked):has(#like2:checked) .like-box:checked ~ .like {
+  background: #ff3dcb;
+  color: #0a0a0a;
+  border-color: #ff3dcb;
+}
+
+#final{
+    display: none;
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+    background: #0a0a0a;
+    color: #ededE6;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+body:has(#like1:checked):has(#like2:checked):has(#like3:checked) #final { display: flex; }
+
+#final h1::before,
+#final h1::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: screen;
+}
+
+#final h1::before{
+
+    color: #ff3dcb;
+    animation: slice-a 3s steps(1) infinite;
+}
+
+#final h1 ::after{ 
+    color: #39ff6a;
+    animation: slice-b 2.2s steps(1 infinite);
+
+}
+
+@media (prefers-reduced-motion: reduce){
+
+    *{animation: none !important;}
+}
+
+body:has(#like1:checked):has(#like2:checked){
+
+    background-image: url(assets/bowser1.gif);
+    background-size: 90px;
+}
+
+    body:has(#like1:checked):has(#like2:checked) .post{
+
+        background: rgba(10, 10, 10, 0.75);}
+
+
+
+
+
+
